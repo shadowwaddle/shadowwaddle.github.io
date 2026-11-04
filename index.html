@@ -17,9 +17,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-body{margin:0}
-img{max-width:100%}
 [hidden]{display:none!important}
+body{margin:0}
 html{background:var(--navy-1)}
 body{
   min-height:100vh;color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.7;
@@ -46,24 +45,22 @@ a:hover{text-decoration-color:var(--link)}
 a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
 .hint{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
 
-/* floating preview */
-#preview{position:fixed;left:0;top:0;z-index:20;pointer-events:none;width:260px;
-  border-radius:8px;overflow:hidden;border:1px solid var(--frame);background:var(--navy-2);
-  box-shadow:0 18px 40px rgba(0,0,0,.45);opacity:0;transform:scale(.96);transition:opacity .15s,transform .15s}
+/* floating preview: sized by its photo or video */
+#preview{position:fixed;left:0;top:0;z-index:20;pointer-events:none;
+  border-radius:10px;overflow:hidden;border:1px solid var(--frame);background:var(--navy-2);
+  box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:scale(.97);transition:opacity .15s,transform .15s}
 #preview.on{opacity:1;transform:scale(1)}
-#preview img,#preview video{display:block;width:100%;height:auto;max-height:340px;object-fit:cover}
-#preview.wide{width:440px}
-#preview.touch.wide{width:calc(100vw - 32px)}
+#preview img,#preview video{display:block;width:auto;height:auto;
+  max-width:min(560px,calc(50vw - 40px));max-height:min(560px,75vh)}
+#preview video.landscape{max-width:min(720px,calc(60vw - 40px))}
 @media (prefers-reduced-motion:reduce){#preview{transition:none}}
 /* touch: preview sits at the bottom of the screen */
-#preview.touch{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:min(320px,calc(100vw - 32px));
-  transform:translateX(-50%);pointer-events:auto}
+#preview.touch{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
 #preview.touch.on{transform:translateX(-50%)}
+#preview.touch img,#preview.touch video{max-width:calc(100vw - 32px);max-height:60vh}
 
 .contact{font-size:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .contact .sep{color:var(--muted)}
-.contact button{font:inherit;color:var(--link);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-decoration-color:rgba(140,196,255,.45);text-underline-offset:3px}
-.contact .email{user-select:all}
 </style>
 </head>
 <body>
@@ -77,18 +74,17 @@ a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--
 
   <ol>
     <li>hi, i'm preston. i study computer engineering at <a href="https://ucsd.edu" target="_blank" rel="noopener">UC San Diego</a> and grew up in <span class="pic" tabindex="0" data-img="grad">Santa Clara</span>. i build robots and write the code that makes them move.</li>
-    <li>i'm on the embedded systems team at <a href="https://tritonrobotics.org/" target="_blank" rel="noopener" data-img="purdue">Triton Robotics</a>. i write C/C++ for STM32 boards running Zephyr RTOS. right now i'm moving our IMU from I2C to SPI with DMA so sensor data comes in faster.</li>
+    <li>i'm on the embedded systems team at <a href="https://tritonrobotics.org/" target="_blank" rel="noopener" data-img="purdue">Triton Robotics</a>. i write C/C++ for STM32 boards running Zephyr RTOS. right now i'm moving our IMU from <span class="pic" tabindex="0" data-img="spi">I2C to SPI</span> with DMA so sensor data comes in faster.</li>
     <li>i started <a href="https://shadowwaddle.github.io/argowebsite/" target="_blank" rel="noopener" data-img="argobot">Argo Robotics</a> in high school, an FTC team that grew to <span class="pic" tabindex="0" data-img="team">14 people</span>. i designed the <span class="pic" tabindex="0" data-img="ftc">robot's chassis</span> in Onshape, wrote the TeleOp code in Java, and ran fundraising and sponsors. we won the Motivate Award.</li>
-    <li>i taught a 12-week <span class="pic" tabindex="0" data-img="waaw">online computer science course</span> to 17 young women across Africa through the WAAW Foundation. we covered Python, computer architecture, and the basics of AI. i wrote the weekly lessons and debugged code with students live.</li>
-    <li>at UCSD's SIPP program in summer 2026, i won the DigiKey Hackathon and Most Functional CAD Design. i built <span class="pic" tabindex="0" data-img="shelly">Shelly</span>, a robot that finds objects on its own using YOLO on a Raspberry Pi, and a study timer you control by flipping it over. that Shelly is the <span class="pic" tabindex="0" data-video="videos/shelly.mp4">prototype</span>, and i'm building a better version right now.</li>
+    <li>i taught a 12-week <span class="pic" tabindex="0" data-img="waaw">online computer science course</span> to 17 young women across Africa through the WAAW Foundation. we covered Python, <span class="pic" tabindex="0" data-img="arch">computer architecture</span>, and the basics of AI. i wrote the weekly lessons and debugged code with students live.</li>
+    <li>at UCSD's SIPP program in summer 2026, i won the DigiKey Hackathon and Most Functional CAD Design. i built <span class="pic" tabindex="0" data-img="shelly">Shelly</span>, a robot that finds objects on its own using YOLO on a Raspberry Pi, and a study timer you control by flipping it over. that Shelly is the <span class="pic" tabindex="0" data-video="shelly">prototype</span>, and i'm <span class="pic" tabindex="0" data-video="shelly2">building a better version</span> right now.</li>
     <li>i play <span class="pic" tabindex="0" data-img="soccer">soccer</span> and <span class="pic" tabindex="0" data-img="badminton">badminton</span>, and i run. i also play <span class="pic" tabindex="0" data-img="violin">violin</span>, piano, and guitar.</li>
   </ol>
 
   <p class="hint">hover the underlined words for photos</p>
 
   <p class="contact">
-    <span class="email" id="email">prtai@ucsd.edu</span>
-    <button type="button" id="copy">copy</button>
+    <a href="mailto:prtai@ucsd.edu">prtai@ucsd.edu</a>
     <span class="sep">|</span>
     <a href="https://www.linkedin.com/in/preston-tai-8b37922b5/" target="_blank" rel="noopener">linkedin</a>
     <span class="sep">|</span>
@@ -96,7 +92,7 @@ a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--
   </p>
 </main>
 
-<div id="preview" aria-hidden="true"><img id="previewImg" alt=""><video id="previewVid" muted loop playsinline preload="none"></video></div>
+<div id="preview" aria-hidden="true"></div>
 
 <script>
 const IMGS={
@@ -109,41 +105,59 @@ const IMGS={
  "grad": "images/grad.jpg",
  "soccer": "images/soccer.jpg",
  "badminton": "images/badminton.jpg",
- "violin": "images/violin.jpg"
+ "violin": "images/violin.jpg",
+ "arch": "images/arch.jpg",
+ "spi": "images/spi.jpg"
 };
-const ALT={shelly:"Shelly the search robot",team:"The Argo Robotics team",ftc:"Argo FTC robot with mecanum wheels",purdue:"Competition robots at Purdue",argobot:"Preston presenting the Argo robot",waaw:"Teaching a WAAW Foundation class online",grad:"Preston at his Santa Clara High graduation",soccer:"Preston playing soccer",badminton:"Preston playing badminton",violin:"Preston playing violin in orchestra"};
-const pv=document.getElementById('preview'),pi=document.getElementById('previewImg'),vd=document.getElementById('previewVid');
+const VIDS={
+ "shelly": {
+  "src": "videos/shelly.mp4",
+  "landscape": true
+ },
+ "shelly2": {
+  "src": "videos/shelly-v2.mp4"
+ }
+};
+const ALT={shelly:"Shelly the search robot",team:"The Argo Robotics team",ftc:"Argo FTC robot with mecanum wheels",purdue:"Competition robots at Purdue",argobot:"Preston presenting the Argo robot",waaw:"Teaching a WAAW Foundation class online",grad:"Preston at his Santa Clara High graduation",soccer:"Preston playing soccer",badminton:"Preston playing badminton",violin:"Preston playing violin in orchestra",arch:"Computer architecture slide from the WAAW course",spi:"Two STM32 Nucleo boards wired for SPI on a breadboard"};
+const pv=document.getElementById('preview');
 const touch=matchMedia('(hover: none)').matches;
 if(touch){pv.classList.add('touch');document.querySelector('.hint').textContent='tap the dotted words for photos';}
-function show(el){const v=el.dataset.video;
-  if(v){pi.hidden=true;vd.hidden=false;pv.classList.add('wide');if(!vd.src.endsWith(v))vd.src=v;vd.currentTime=0;const p=vd.play();if(p)p.catch(()=>{});}
-  else{vd.pause();vd.hidden=true;pi.hidden=false;pv.classList.remove('wide');const k=el.dataset.img;pi.src=IMGS[k];pi.alt=ALT[k]||'';}
-  pv.classList.add('on');pv.dataset.cur=v||el.dataset.img;}
-function hide(){pv.classList.remove('on');vd.pause();}
+// build every photo and video once, so switching never shows the previous one
+const media={};
+for(const k in IMGS){const i=new Image();i.src=IMGS[k];i.alt=ALT[k]||'';i.decoding='async';i.hidden=true;pv.appendChild(i);media['img:'+k]=i;}
+for(const k in VIDS){const v=document.createElement('video');v.src=VIDS[k].src;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.hidden=true;
+  if(VIDS[k].landscape)v.classList.add('landscape');pv.appendChild(v);media['vid:'+k]=v;}
+let cur=null,last={x:0,y:0};
+function keyOf(el){return el.dataset.video?'vid:'+el.dataset.video:'img:'+el.dataset.img;}
+function show(el){
+  const k=keyOf(el),m=media[k];if(!m)return;
+  if(cur&&cur!==m){cur.hidden=true;if(cur.tagName==='VIDEO')cur.pause();}
+  m.hidden=false;cur=m;
+  if(m.tagName==='VIDEO'){m.currentTime=0;const p=m.play();if(p)p.catch(()=>{});m.onloadedmetadata=()=>place(last.x,last.y);}
+  else if(!m.complete)m.onload=()=>place(last.x,last.y);
+  pv.classList.add('on');pv.dataset.cur=k;
+}
+function hide(){pv.classList.remove('on');if(cur&&cur.tagName==='VIDEO')cur.pause();}
 function place(x,y){
+  last={x,y};if(touch)return;
   const w=pv.offsetWidth,h=pv.offsetHeight,pad=16;
-  let l=x+18,t=y+18;
-  if(l+w>innerWidth-pad)l=x-w-18;
-  if(t+h>innerHeight-pad)t=Math.max(pad,innerHeight-h-pad);
-  pv.style.left=Math.max(pad,l)+'px';pv.style.top=t+'px';
+  let l=x+20,t=y-h/2;
+  if(l+w>innerWidth-pad)l=x-w-20;
+  t=Math.min(Math.max(pad,t),innerHeight-h-pad);
+  pv.style.left=Math.max(pad,l)+'px';pv.style.top=Math.max(pad,t)+'px';
 }
 document.querySelectorAll('[data-img],[data-video]').forEach(el=>{
   if(!touch){
     el.addEventListener('mouseenter',e=>{show(el);place(e.clientX,e.clientY)});
     el.addEventListener('mousemove',e=>place(e.clientX,e.clientY));
     el.addEventListener('mouseleave',hide);
-    el.addEventListener('focus',()=>{show(el);const r=el.getBoundingClientRect();place(r.left,r.bottom)});
+    el.addEventListener('focus',()=>{show(el);const r=el.getBoundingClientRect();place(r.right,r.top)});
     el.addEventListener('blur',hide);
   }else if(el.classList.contains('pic')){
-    el.addEventListener('click',e=>{e.stopPropagation();const same=pv.classList.contains('on')&&pv.dataset.cur===(el.dataset.video||el.dataset.img);same?hide():show(el)});
+    el.addEventListener('click',e=>{e.stopPropagation();(pv.classList.contains('on')&&pv.dataset.cur===keyOf(el))?hide():show(el)});
   }
 });
 if(touch)document.addEventListener('click',hide);
-document.getElementById('copy').addEventListener('click',e=>{
-  const b=e.currentTarget,t=document.getElementById('email').textContent;
-  navigator.clipboard.writeText(t).then(()=>{b.textContent='copied';setTimeout(()=>b.textContent='copy',1500)})
-  .catch(()=>{const r=document.createRange();r.selectNodeContents(document.getElementById('email'));const s=getSelection();s.removeAllRanges();s.addRange(r)});
-});
 </script>
 
 </body>
