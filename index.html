@@ -7,64 +7,10 @@
 <title>Preston Tai</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
-<style>
-/* Layout: single narrow column, lowercase heading, numbered bio list with hover photo previews, contact line — on a drifting navy gradient */
-:root{
-  --navy-1:#050b1f; --navy-2:#0b1d4a; --navy-3:#123a7a; --navy-4:#0a2a5c;
-  --text:#e6ecf7; --muted:#9fb0cf; --link:#8cc4ff; --photo:#c9d8ff; --frame:rgba(160,190,255,.35);
-  --f-body:"Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0}
-html{background:var(--navy-1)}
-body{
-  min-height:100vh;color:var(--text);font-family:var(--f-body);font-size:17px;line-height:1.7;
-  background:linear-gradient(135deg,var(--navy-1),var(--navy-2),var(--navy-3),var(--navy-4),var(--navy-1));
-  background-size:400% 400%;background-attachment:fixed;animation:drift 22s ease-in-out infinite;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
-  padding-block:72px 64px;
-}
-@keyframes drift{0%{background-position:0% 30%}50%{background-position:100% 70%}100%{background-position:0% 30%}}
-@media (prefers-reduced-motion:reduce){body{animation:none}}
-
-main{max-width:680px;margin:0 auto;display:flex;flex-direction:column;gap:36px}
-h1{font-size:clamp(34px,6vw,46px);font-weight:600;letter-spacing:-.02em;margin:0;line-height:1.1}
-.sub{font-family:var(--f-mono);font-size:13px;color:var(--muted);margin-top:10px}
-
-ol{margin:0;padding-left:1.4em;display:flex;flex-direction:column;gap:16px}
-ol li::marker{color:var(--muted);font-family:var(--f-mono);font-size:14px}
-li{padding-left:4px}
-a{color:var(--link);text-decoration:underline;text-decoration-color:rgba(140,196,255,.45);text-underline-offset:3px}
-a:hover{text-decoration-color:var(--link)}
-/* words with a photo but no link */
-.pic{color:var(--photo);text-decoration:underline dotted;text-decoration-color:rgba(201,216,255,.6);text-underline-offset:3px;cursor:zoom-in}
-.pic:hover{text-decoration-color:var(--photo)}
-a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--link);outline-offset:3px;border-radius:2px}
-.hint{font-family:var(--f-mono);font-size:12px;color:var(--muted)}
-
-/* floating preview: sized by its photo or video */
-#preview{position:fixed;left:0;top:0;z-index:20;pointer-events:none;
-  border-radius:10px;overflow:hidden;border:1px solid var(--frame);background:var(--navy-2);
-  box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;transform:scale(.97);transition:opacity .15s,transform .15s}
-#preview.on{opacity:1;transform:scale(1)}
-#preview img,#preview video{display:block;width:auto;height:auto;
-  max-width:min(560px,calc(50vw - 40px));max-height:min(560px,75vh)}
-#preview video.landscape{max-width:min(720px,calc(60vw - 40px))}
-@media (prefers-reduced-motion:reduce){#preview{transition:none}}
-/* touch: preview sits at the bottom of the screen */
-#preview.touch{left:50%;top:auto;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}
-#preview.touch.on{transform:translateX(-50%)}
-#preview.touch img,#preview.touch video{max-width:calc(100vw - 32px);max-height:60vh}
-
-.contact{font-size:16px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.contact .sep{color:var(--muted)}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
+<canvas id="bg" aria-hidden="true"></canvas>
 
 <main>
   <header>
@@ -81,7 +27,7 @@ a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--
     <li>i play <span class="pic" tabindex="0" data-img="soccer">soccer</span> and <span class="pic" tabindex="0" data-img="badminton">badminton</span>, and i run. i also play <span class="pic" tabindex="0" data-img="violin">violin</span>, piano, and guitar.</li>
   </ol>
 
-  <p class="hint">hover the underlined words for photos</p>
+  <p class="hint">hover the dotted words for photos</p>
 
   <p class="contact">
     <a href="mailto:prtai@ucsd.edu">prtai@ucsd.edu</a>
@@ -94,71 +40,8 @@ a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--
 
 <div id="preview" aria-hidden="true"></div>
 
-<script>
-const IMGS={
- "shelly": "images/shelly.jpg",
- "team": "images/team.jpg",
- "ftc": "images/ftc.jpg",
- "purdue": "images/purdue.jpg",
- "argobot": "images/argobot.jpg",
- "waaw": "images/waaw.jpg",
- "grad": "images/grad.jpg",
- "soccer": "images/soccer.jpg",
- "badminton": "images/badminton.jpg",
- "violin": "images/violin.jpg",
- "arch": "images/arch.jpg",
- "spi": "images/spi.jpg"
-};
-const VIDS={
- "shelly": {
-  "src": "videos/shelly.mp4",
-  "landscape": true
- },
- "shelly2": {
-  "src": "videos/shelly-v2.mp4"
- }
-};
-const ALT={shelly:"Shelly the search robot",team:"The Argo Robotics team",ftc:"Argo FTC robot with mecanum wheels",purdue:"Competition robots at Purdue",argobot:"Preston presenting the Argo robot",waaw:"Teaching a WAAW Foundation class online",grad:"Preston at his Santa Clara High graduation",soccer:"Preston playing soccer",badminton:"Preston playing badminton",violin:"Preston playing violin in orchestra",arch:"Computer architecture slide from the WAAW course",spi:"Two STM32 Nucleo boards wired for SPI on a breadboard"};
-const pv=document.getElementById('preview');
-const touch=matchMedia('(hover: none)').matches;
-if(touch){pv.classList.add('touch');document.querySelector('.hint').textContent='tap the dotted words for photos';}
-// build every photo and video once, so switching never shows the previous one
-const media={};
-for(const k in IMGS){const i=new Image();i.src=IMGS[k];i.alt=ALT[k]||'';i.decoding='async';i.hidden=true;pv.appendChild(i);media['img:'+k]=i;}
-for(const k in VIDS){const v=document.createElement('video');v.src=VIDS[k].src;v.muted=true;v.loop=true;v.playsInline=true;v.preload='metadata';v.hidden=true;
-  if(VIDS[k].landscape)v.classList.add('landscape');pv.appendChild(v);media['vid:'+k]=v;}
-let cur=null,last={x:0,y:0};
-function keyOf(el){return el.dataset.video?'vid:'+el.dataset.video:'img:'+el.dataset.img;}
-function show(el){
-  const k=keyOf(el),m=media[k];if(!m)return;
-  if(cur&&cur!==m){cur.hidden=true;if(cur.tagName==='VIDEO')cur.pause();}
-  m.hidden=false;cur=m;
-  if(m.tagName==='VIDEO'){m.currentTime=0;const p=m.play();if(p)p.catch(()=>{});m.onloadedmetadata=()=>place(last.x,last.y);}
-  else if(!m.complete)m.onload=()=>place(last.x,last.y);
-  pv.classList.add('on');pv.dataset.cur=k;
-}
-function hide(){pv.classList.remove('on');if(cur&&cur.tagName==='VIDEO')cur.pause();}
-function place(x,y){
-  last={x,y};if(touch)return;
-  const w=pv.offsetWidth,h=pv.offsetHeight,pad=16;
-  let l=x+20,t=y-h/2;
-  if(l+w>innerWidth-pad)l=x-w-20;
-  t=Math.min(Math.max(pad,t),innerHeight-h-pad);
-  pv.style.left=Math.max(pad,l)+'px';pv.style.top=Math.max(pad,t)+'px';
-}
-document.querySelectorAll('[data-img],[data-video]').forEach(el=>{
-  if(!touch){
-    el.addEventListener('mouseenter',e=>{show(el);place(e.clientX,e.clientY)});
-    el.addEventListener('mousemove',e=>place(e.clientX,e.clientY));
-    el.addEventListener('mouseleave',hide);
-    el.addEventListener('focus',()=>{show(el);const r=el.getBoundingClientRect();place(r.right,r.top)});
-    el.addEventListener('blur',hide);
-  }else if(el.classList.contains('pic')){
-    el.addEventListener('click',e=>{e.stopPropagation();(pv.classList.contains('on')&&pv.dataset.cur===keyOf(el))?hide():show(el)});
-  }
-});
-if(touch)document.addEventListener('click',hide);
-</script>
+<script src="bg.js"></script>
+<script src="preview.js"></script>
 
 </body>
 </html>
