@@ -52,6 +52,8 @@ a:focus-visible,.pic:focus-visible,button:focus-visible{outline:2px solid var(--
 
 /* projects page: one block per project, newest update first */
 .project{display:flex;flex-direction:column;gap:10px}
+/* thin line between projects; the padding matches main's gap so it sits evenly */
+.project+.project{border-top:1px solid rgba(159,176,207,.25);padding-top:36px}
 .project-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .project h2{font-size:22px;font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.3}
 .project p{margin:0;text-wrap:pretty}
