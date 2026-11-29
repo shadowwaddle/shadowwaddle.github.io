@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Projects by Preston Tai: robots, embedded systems, and updates along the way.">
+<title>Projects · Preston Tai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js"></script>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<main>
+  <header>
+    <h1>projects</h1>
+    <p class="sub">things i'm building and things i've built</p>
+    <nav class="nav"><a href="./">about</a><a href="projects.html" aria-current="page">projects</a></nav>
+  </header>
+
+  <!--
+    To add a project: copy one <article class="project"> block.
+    To post an update: add an <li> at the TOP of that project's .updates list (newest first).
+    Status options: <span class="status live">in progress</span> or <span class="status">done</span>
+    3D model: add class="has-model" to the <article> and a <figure class="model"> right after the project-head
+    (see Shelly v2). Models live in models/ as .glb.
+    Photos/videos: wrap words in <span class="pic" tabindex="0" data-img="key">...</span>
+    and register "key" in preview.js (IMGS + ALT, or VIDS).
+  -->
+
+  <article class="project has-model">
+    <div class="project-head">
+      <h2>Shelly v2</h2>
+      <span class="status live">in progress</span>
+    </div>
+    <figure class="model">
+      <model-viewer src="models/shelly-v2.glb" alt="3D model of Shelly v2, a two-wheeled robot with an ultrasonic sensor"
+        camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
+        auto-rotate auto-rotate-delay="0" rotation-per-second="18deg"
+        camera-orbit="30deg 72deg 88%" field-of-view="28deg" shadow-intensity="0.7" shadow-softness="1" exposure="1.05"></model-viewer>
+      <figcaption>drag to spin</figcaption>
+    </figure>
+    <p>a robot that finds objects on its own. the first <span class="pic" tabindex="0" data-video="shelly">prototype</span> came out of UCSD's SIPP program and ran YOLO on a Raspberry Pi. now i'm <span class="pic" tabindex="0" data-video="shelly2">building a better version</span> that runs on an ESP32.</p>
+    <ol class="updates">
+      <li><time>nov 2026</time><span>testing <span class="pic" tabindex="0" data-video="pid">PID control and teleop</span>, driving Shelly by hand.</span></li>
+      <li><time>nov 2026</time><span>testing follow mode: Shelly can <span class="pic" tabindex="0" data-video="follow">follow someone around</span> and <span class="pic" tabindex="0" data-video="foot">lock onto my pink crocs</span>.</span></li>
+      <li><time>fall 2026</time><span>started on v2.</span></li>
+      <li><time>summer 2026</time><span>built the first <span class="pic" tabindex="0" data-img="shelly">Shelly</span> as my SIPP final project. it got an honorable mention.</span></li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <div class="project-head">
+      <h2>flip study timer</h2>
+      <span class="status">done</span>
+    </div>
+    <p>a study timer you control by <span class="pic" tabindex="0" data-video="timer">flipping it over</span>. built at SIPP alongside Shelly.</p>
+    <ol class="updates">
+      <li><time>summer 2026</time><span>built it at SIPP and won the DigiKey Hackathon.</span></li>
+    </ol>
+  </article>
+
+  <article class="project">
+    <div class="project-head">
+      <h2>Argo Robotics FTC robot</h2>
+      <span class="status">done</span>
+    </div>
+    <p>the robot for <a href="https://shadowwaddle.github.io/argowebsite/" target="_blank" rel="noopener">Argo Robotics</a>, the FTC team i started in high school. i designed the <span class="pic" tabindex="0" data-img="ftc">chassis</span> in Onshape and wrote the TeleOp code in Java.</p>
+    <ol class="updates">
+      <li><time>high school</time><span>the team grew to <span class="pic" tabindex="0" data-img="team">14 people</span> and won the Motivate Award.</span></li>
+    </ol>
+  </article>
+
+  <p class="hint">hover the dotted words for photos</p>
+</main>
+
+<div id="preview" aria-hidden="true"></div>
+
+<script src="bg.js"></script>
+<script src="preview.js"></script>
+
+</body>
+</html>

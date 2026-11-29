@@ -4,18 +4,24 @@
   const IMGS = {
     shelly: 'images/shelly.jpg', team: 'images/team.jpg', ftc: 'images/ftc.jpg', purdue: 'images/purdue.jpg',
     argobot: 'images/argobot.jpg', waaw: 'images/waaw.jpg', grad: 'images/grad.jpg', soccer: 'images/soccer.jpg',
-    badminton: 'images/badminton.jpg', violin: 'images/violin.jpg', arch: 'images/arch.jpg', spi: 'images/spi.jpg'
+    badminton: 'images/badminton.jpg', violin: 'images/violin.jpg', arch: 'images/arch.jpg', spi: 'images/spi.jpg',
+    triton: 'images/triton.jpg'
   };
   const VIDS = {
     shelly: { src: 'videos/shelly.mp4', landscape: true },
-    shelly2: { src: 'videos/shelly-v2.mp4' }
+    shelly2: { src: 'videos/shelly-v2.mp4' },
+    follow: { src: 'videos/shelly-follow.mp4' },
+    foot: { src: 'videos/shelly-foot.mp4' },
+    pid: { src: 'videos/shelly-pid.mp4' },
+    timer: { src: 'videos/study-timer.mp4' }
   };
   const ALT = {
     shelly: 'Shelly the search robot', team: 'The Argo Robotics team', ftc: 'Argo FTC robot with mecanum wheels',
     purdue: 'Competition robots at Purdue', argobot: 'Preston presenting the Argo robot',
     waaw: 'Teaching a WAAW Foundation class online', grad: 'Preston at his Santa Clara High graduation',
     soccer: 'Preston playing soccer', badminton: 'Preston playing badminton', violin: 'Preston playing violin in orchestra',
-    arch: 'Computer architecture slide from the WAAW course', spi: 'Two STM32 Nucleo boards wired for SPI on a breadboard'
+    arch: 'Computer architecture slide from the WAAW course', spi: 'Two STM32 Nucleo boards wired for SPI on a breadboard',
+    triton: 'Preston with the Triton Robotics robot'
   };
 
   const pv = document.getElementById('preview');

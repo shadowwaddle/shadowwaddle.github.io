@@ -34,14 +34,14 @@
     vec2 w=vec2(fbm(p+3.6*q+vec2(1.7,9.2)+s*.6), fbm(p+3.6*q+vec2(8.3,2.8)-s*.5));
     float f=fbm(p+3.8*w);
 
-    vec3 deep=vec3(.018,.040,.115), navy=vec3(.043,.114,.290), blue=vec3(.075,.235,.490), mist=vec3(.36,.55,.82);
+    vec3 deep=vec3(.026,.054,.142), navy=vec3(.054,.136,.326), blue=vec3(.088,.262,.530), mist=vec3(.38,.57,.84);
     vec3 col=mix(deep,navy,smoothstep(.25,.7,f));
     col=mix(col,blue,smoothstep(.35,.75,q.y)*.75);
     col=mix(col,deep,smoothstep(.4,.8,w.y)*.6);
     col=mix(col,mist,pow(smoothstep(.42,.85,w.x),2.)*.2);
 
     vec2 uv=gl_FragCoord.xy/res-.5;
-    col*=1.-.45*dot(uv,uv);
+    col*=1.-.38*dot(uv,uv);
     gl_FragColor=vec4(col,1.);
   }`;
 
