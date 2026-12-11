@@ -24,7 +24,7 @@
     To add a project: copy one <article class="project"> block.
     To post an update: add an <li> at the TOP of that project's .updates list (newest first).
     Status options: <span class="status live">in progress</span> or <span class="status">done</span>
-    3D model: add class="has-model" to the <article> and a <figure class="model"> right after the project-head
+    3D model: add class="has-model" to the <article> and a <figure class="model"> between the <p> and the updates
     (see Shelly v2). Models live in models/ as .glb.
     Photos/videos: wrap words in <span class="pic" tabindex="0" data-img="key">...</span>
     and register "key" in preview.js (IMGS + ALT, or VIDS).
@@ -33,8 +33,9 @@
   <article class="project has-model">
     <div class="project-head">
       <h2>Shelly v2</h2>
-      <span class="status live">in progress</span>
+      <span class="status">done</span>
     </div>
+    <p>a small robot car that follows my pink crocs around the room and steers around obstacles. an ESP32-S3 streams its camera, gyro, and ultrasonic readings over Wi-Fi to my laptop, which finds my crocs with a YOLO model i trained, spots obstacles with a depth model, and sends back a heading for the ESP32's PID loop. the first <span class="pic" tabindex="0" data-video="shelly">prototype</span> came out of UCSD's SIPP program.</p>
     <figure class="model">
       <model-viewer src="models/shelly-v2.glb" alt="3D model of Shelly v2, a two-wheeled robot with an ultrasonic sensor"
         camera-controls disable-zoom touch-action="pan-y" interaction-prompt="none"
@@ -42,10 +43,10 @@
         camera-orbit="30deg 72deg 88%" field-of-view="28deg" shadow-intensity="0.45" shadow-softness="1" exposure="0.85"></model-viewer>
       <figcaption>drag to spin</figcaption>
     </figure>
-    <p>a robot that finds objects on its own. the first <span class="pic" tabindex="0" data-video="shelly">prototype</span> came out of UCSD's SIPP program and ran YOLO on a Raspberry Pi. now i'm <span class="pic" tabindex="0" data-video="shelly2">building a better version</span> that runs on an ESP32.</p>
     <ol class="updates">
+      <li><time>dec 2026</time><span>v2 done: it <span class="pic" tabindex="0" data-video="demo">follows me and detours around obstacles</span>, using a YOLO model i trained on my crocs and Depth Anything V2 to spot obstacles. biggest lesson: smoother turns beat faster ones, since fast turns blurred the camera and it lost me.</span></li>
       <li><time>nov 2026</time><span>testing <span class="pic" tabindex="0" data-video="pid">PID control and teleop</span>, driving Shelly by hand.</span></li>
-      <li><time>nov 2026</time><span>testing follow mode: Shelly can <span class="pic" tabindex="0" data-video="follow">follow someone around</span> and <span class="pic" tabindex="0" data-video="foot">lock onto my pink crocs</span>.</span></li>
+      <li><time>nov 2026</time><span>testing follow mode with an HSV color mask: Shelly can <span class="pic" tabindex="0" data-video="follow">follow someone around</span> and <span class="pic" tabindex="0" data-video="foot">lock onto my pink crocs</span>.</span></li>
       <li><time>fall 2026</time><span>started on v2.</span></li>
       <li><time>summer 2026</time><span>built the first <span class="pic" tabindex="0" data-img="shelly">Shelly</span> as my SIPP final project. it got an honorable mention.</span></li>
     </ol>

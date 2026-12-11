@@ -13,7 +13,8 @@
     follow: { src: 'videos/shelly-follow.mp4' },
     foot: { src: 'videos/shelly-foot.mp4' },
     pid: { src: 'videos/shelly-pid.mp4' },
-    timer: { src: 'videos/study-timer.mp4' }
+    timer: { src: 'videos/study-timer.mp4' },
+    demo: { src: 'videos/shelly-v1-demo.mp4', landscape: true }
   };
   const ALT = {
     shelly: 'Shelly the search robot', team: 'The Argo Robotics team', ftc: 'Argo FTC robot with mecanum wheels',
