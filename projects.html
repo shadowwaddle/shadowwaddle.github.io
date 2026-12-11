@@ -45,6 +45,7 @@
     </figure>
     <ol class="updates">
       <li><time>dec 2026</time><span>v2 done: it <span class="pic" tabindex="0" data-video="demo">follows me and detours around obstacles</span>, using a YOLO model i trained on my crocs and Depth Anything V2 to spot obstacles. biggest lesson: smoother turns beat faster ones, since fast turns blurred the camera and it lost me.</span></li>
+      <li><time>dec 2026</time><span>also tried spotting obstacles without the depth model: <span class="pic" tabindex="0" data-video="freespace">back-projecting the floor's colors</span> to map open floor, then steering toward the side with the most room. lighter, but fooled by obstacles the same color as the floor.</span></li>
       <li><time>nov 2026</time><span>testing <span class="pic" tabindex="0" data-video="pid">PID control and teleop</span>, driving Shelly by hand.</span></li>
       <li><time>nov 2026</time><span>testing follow mode with an HSV color mask: Shelly can <span class="pic" tabindex="0" data-video="follow">follow someone around</span> and <span class="pic" tabindex="0" data-video="foot">lock onto my pink crocs</span>.</span></li>
       <li><time>fall 2026</time><span>started on v2.</span></li>
