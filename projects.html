@@ -21,7 +21,8 @@
   </header>
 
   <!--
-    To add a project: copy one <article class="project"> block.
+    To add a project: copy one <article class="project"> block and give it a unique id;
+    the title links to it (projects.html#id).
     To post an update: add an <li> at the TOP of that project's .updates list (newest first).
     Status options: <span class="status live">in progress</span> or <span class="status">done</span>
     3D model: add class="has-model" to the <article> and a <figure class="model"> between the <p> and the updates
@@ -30,9 +31,9 @@
     and register "key" in preview.js (IMGS + ALT, or VIDS).
   -->
 
-  <article class="project has-model">
+  <article id="shelly" class="project has-model">
     <div class="project-head">
-      <h2>Shelly v2</h2>
+      <h2><a class="permalink" href="#shelly">Shelly v2</a></h2>
       <span class="status">done</span>
     </div>
     <p>a small robot car that follows my pink crocs around the room and steers around obstacles. an ESP32-S3 streams its camera, gyro, and ultrasonic readings over Wi-Fi to my laptop, which finds my crocs with a YOLO model i trained, spots obstacles with a depth model, and sends back a heading for the ESP32's PID loop. the first <span class="pic" tabindex="0" data-video="shelly">prototype</span> came out of UCSD's SIPP program.</p>
@@ -53,9 +54,9 @@
     </ol>
   </article>
 
-  <article class="project">
+  <article id="study-timer" class="project">
     <div class="project-head">
-      <h2>flip study timer</h2>
+      <h2><a class="permalink" href="#study-timer">flip study timer</a></h2>
       <span class="status">done</span>
     </div>
     <p>a study timer you control by <span class="pic" tabindex="0" data-video="timer">flipping it over</span>. built at SIPP alongside Shelly.</p>
@@ -64,9 +65,9 @@
     </ol>
   </article>
 
-  <article class="project">
+  <article id="argo-ftc" class="project">
     <div class="project-head">
-      <h2>Argo Robotics FTC robot</h2>
+      <h2><a class="permalink" href="#argo-ftc">Argo Robotics FTC robot</a></h2>
       <span class="status">done</span>
     </div>
     <p>the robot for <a href="https://shadowwaddle.github.io/argowebsite/" target="_blank" rel="noopener">Argo Robotics</a>, the FTC team i started in high school. i designed the <span class="pic" tabindex="0" data-img="ftc">chassis</span> in Onshape and wrote the TeleOp code in Java.</p>
